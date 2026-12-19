@@ -2,35 +2,18 @@
 
 """
 A fast python port of arc90's readability tool
-
-Usage:
-    breadability [options] <resource>
-    breadability --version
-    breadability --help
-
-Arguments:
-  <resource>      URL or file path to process in readable form.
-
-Options:
-  -f, --fragment  Output html fragment by default.
-  -b, --browser   Open the parsed content in your web browser.
-  -d, --debug     Output the detailed scoring information for debugging
-                  parsing.
-  -v, --verbose   Increase logging verbosity to DEBUG.
-  --version       Display program's version number and exit.
-  -h, --help      Display this help message and exit.
 """
 
 from __future__ import absolute_import
 from __future__ import division, print_function, unicode_literals
 
 
+import argparse
 import logging
 import locale
 import webbrowser
 
 from tempfile import NamedTemporaryFile
-from docopt import docopt
 from .. import __version__
 from .._compat import urllib
 from ..readable import Article
@@ -44,18 +27,25 @@ HEADERS = {
 }
 
 
-def parse_args():
-    return docopt(__doc__, version=__version__)
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(prog="breadability", description=__doc__.strip())
+    parser.add_argument("resource", help="URL or file path to process in readable form.")
+    parser.add_argument("-f", "--fragment", action="store_true", help="Output html fragment by default.")
+    parser.add_argument("-b", "--browser", action="store_true", help="Open the parsed content in your web browser.")
+    parser.add_argument("-d", "--debug", action="store_true", help="Output the detailed scoring information for debugging parsing.")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Increase logging verbosity to DEBUG.")
+    parser.add_argument("--version", action="version", version=__version__)
+    return parser.parse_args(argv)
 
 
 def main():
     args = parse_args()
     logger = logging.getLogger("breadability")
 
-    if args["--verbose"]:
+    if args.verbose:
         logger.setLevel(logging.DEBUG)
 
-    resource = args["<resource>"]
+    resource = args.resource
     if resource.startswith("www"):
         resource = "http://" + resource
 
@@ -71,8 +61,8 @@ def main():
         with open(resource, "r") as file:
             content = file.read()
 
-    document = Article(content, url=url, return_fragment=args["--fragment"])
-    if args["--browser"]:
+    document = Article(content, url=url, return_fragment=args.fragment)
+    if args.browser:
         html_file = NamedTemporaryFile(mode="wb", suffix=".html", delete=False)
 
         content = document.readable.encode("utf8")
