@@ -2,27 +2,15 @@
 
 """
 Helper to generate a new set of article test files for breadability.
-
-Usage:
-    breadability_test --name <name> <url>
-    breadability_test --version
-    breadability_test --help
-
-Arguments:
-  <url>                   The url of content to fetch for the article.html
-
-Options:
-  -n <name>, --name=<name>  Name of the test directory.
-  --version                 Show program's version number and exit.
-  -h, --help                Show this help message and exit.
 """
 
 from __future__ import absolute_import
 from __future__ import division, print_function, unicode_literals
 
+import argparse
+
 from os import mkdir
 from os.path import join, dirname, pardir, exists as path_exists
-from docopt import docopt
 from .. import __version__
 from .._compat import to_unicode, urllib
 
@@ -73,8 +61,12 @@ def test_content_does_not_exist(article):
 '''
 
 
-def parse_args():
-    return docopt(__doc__, version=__version__)
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(prog="breadability_test", description=__doc__.strip())
+    parser.add_argument("url", help="The url of content to fetch for the article.html")
+    parser.add_argument("-n", "--name", required=True, help="Name of the test directory.")
+    parser.add_argument("--version", action="version", version=__version__)
+    return parser.parse_args(argv)
 
 
 def make_test_directory(name):
@@ -118,9 +110,9 @@ def fetch_article(directory_path, url):
 def main():
     """Run the script."""
     args = parse_args()
-    directory = make_test_directory(args["--name"])
-    make_test_files(directory, args["<url>"])
-    fetch_article(directory, args["<url>"])
+    directory = make_test_directory(args.name)
+    make_test_files(directory, args.url)
+    fetch_article(directory, args.url)
 
 
 if __name__ == "__main__":
