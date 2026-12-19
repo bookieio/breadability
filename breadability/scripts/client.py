@@ -32,7 +32,6 @@ def parse_args(argv=None):
     parser.add_argument("resource", help="URL or file path to process in readable form.")
     parser.add_argument("-f", "--fragment", action="store_true", help="Output html fragment by default.")
     parser.add_argument("-b", "--browser", action="store_true", help="Open the parsed content in your web browser.")
-    parser.add_argument("-d", "--debug", action="store_true", help="Output the detailed scoring information for debugging parsing.")
     parser.add_argument("-v", "--verbose", action="store_true", help="Increase logging verbosity to DEBUG.")
     parser.add_argument("--version", action="version", version=__version__)
     return parser.parse_args(argv)

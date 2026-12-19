@@ -5,6 +5,8 @@ from __future__ import (
     unicode_literals
 )
 
+import pytest
+
 from breadability.scripts import client
 
 
@@ -15,4 +17,8 @@ def test_client_parses_resource_and_flags():
     assert args.fragment is True
     assert args.verbose is True
     assert args.browser is False
-    assert args.debug is False
+
+
+def test_client_rejects_removed_debug_flag():
+    with pytest.raises(SystemExit):
+        client.parse_args(["-d", "page.html"])
