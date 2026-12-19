@@ -3,6 +3,13 @@
 Changelog for breadability
 ==========================
 
+Unreleased
+----------
+- Replace ``docopt`` with ``argparse`` from the standard library; the CLI has no extra dependency now.
+- Remove the ``-d/--debug`` CLI option, which never did anything. Passing it is now a usage error.
+- Drop the Python 2.6 classifier.
+- Cap ``lxml`` below 6.2 on Python 3.8, where newer releases can't be built from source.
+
 0.1.21 (August 9th 2026)
 -------------------------
 - Stop depending on the deprecated ``pkg_resources`` module for ``__version__``
