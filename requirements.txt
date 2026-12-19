@@ -1,5 +1,6 @@
 chardet
-lxml[html_clean]
+lxml[html_clean]<6.2; python_version < '3.9'
+lxml[html_clean]; python_version >= '3.9'
 
 pytest
 pytest-cov
