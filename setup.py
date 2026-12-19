@@ -19,7 +19,6 @@ with open(join(CURRENT_DIRECTORY, "README.rst")) as readme:
 
 
 install_requires = [
-    "docopt-ng>=0.6.1",
     "chardet",
     "lxml[html_clean]>=2.0",
 ]
